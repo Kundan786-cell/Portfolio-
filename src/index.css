@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas-light: #F7F7F4;
+  --color-surface-light: #FFFFFF;
+  --color-subtle-light: #EFEFEB;
+  --color-ink-light: #17191D;
+  --color-muted-light: #5C6068;
+  --color-border-light: #E6E7E9;
+
+  --color-canvas-dark: #17191D;
+  --color-surface-dark: #1E2127;
+  --color-subtle-dark: #242830;
+  --color-ink-dark: #F3F4F6;
+  --color-muted-dark: #A1A6B0;
+  --color-border-dark: #2C3039;
+
+  --color-accent: #315EFB;
+  --color-accent-hover: #244CE0;
+  --color-accent-dark: #6D8FFF;
+}
+
+:root {
+  --bg: #F7F7F4;
+  --surface: #FFFFFF;
+  --surface-subtle: #EFEFEB;
+  --text: #17191D;
+  --text-muted: #5C6068;
+  --border: #E6E7E9;
+  --accent: #315EFB;
+  --accent-hover: #244CE0;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #17191D;
+  --surface: #1E2127;
+  --surface-subtle: #242830;
+  --text: #F3F4F6;
+  --text-muted: #A1A6B0;
+  --border: #2C3039;
+  --accent: #6D8FFF;
+  --accent-hover: #8BA5FF;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: clip;
+  transition: background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background-color: rgba(49, 94, 251, 0.18);
+  color: inherit;
+}
+
+.dark ::selection {
+  background-color: rgba(109, 143, 255, 0.28);
+  color: #FFFFFF;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideIn 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-enter {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

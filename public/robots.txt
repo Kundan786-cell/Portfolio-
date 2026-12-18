@@ -1,0 +1,5 @@
+# Replace YOUR-DOMAIN.example with the live domain after deployment
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-DOMAIN.example/sitemap.xml
