@@ -20,6 +20,13 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
   const prevProject =
     PROJECTS[(currentIndex - 1 + PROJECTS.length) % PROJECTS.length];
 
+  const isModifiedClick = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey;
+
   useEffect(() => {
     titleRef.current?.focus({ preventScroll: true });
   }, [project.slug]);
@@ -30,14 +37,19 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
       className="py-12 sm:py-16 lg:py-20 animate-enter"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <button
-          type="button"
-          onClick={onBackToProjects}
+        <a
+          href="#projects"
+          onClick={(event) => {
+            if (!isModifiedClick(event)) {
+              event.preventDefault();
+              onBackToProjects();
+            }
+          }}
           className="inline-flex items-center gap-2 text-sm font-medium text-[#5C6068] dark:text-[#A1A6B0] hover:text-[#17191D] dark:hover:text-[#F3F4F6] mb-10 cursor-pointer transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Back to Projects
-        </button>
+        </a>
 
         <header className="pb-10 border-b border-[#E6E7E9] dark:border-[#2C3039]">
           <p className="font-mono text-xs text-[#315EFB] dark:text-[#6D8FFF] mb-3 tabular-nums">
@@ -319,10 +331,15 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
           aria-label="Adjacent project case studies"
           className="mt-10 pt-8 border-t border-[#E6E7E9] dark:border-[#2C3039] grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
-          <button
-            type="button"
-            onClick={() => onOpenProject(prevProject.slug)}
-            className="text-left p-5 rounded-lg border border-[#E6E7E9] dark:border-[#2C3039] bg-white dark:bg-[#1E2127] hover:border-[#315EFB] dark:hover:border-[#6D8FFF] transition-colors cursor-pointer"
+          <a
+            href={`#/projects/${prevProject.slug}`}
+            onClick={(event) => {
+              if (!isModifiedClick(event)) {
+                event.preventDefault();
+                onOpenProject(prevProject.slug);
+              }
+            }}
+            className="block text-left p-5 rounded-lg border border-[#E6E7E9] dark:border-[#2C3039] bg-white dark:bg-[#1E2127] hover:border-[#315EFB] dark:hover:border-[#6D8FFF] transition-colors cursor-pointer"
           >
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5C6068] dark:text-[#A1A6B0] mb-1.5">
               <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
@@ -331,12 +348,17 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
             <p className="font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
               {prevProject.title}
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onOpenProject(nextProject.slug)}
-            className="sm:text-right p-5 rounded-lg border border-[#E6E7E9] dark:border-[#2C3039] bg-white dark:bg-[#1E2127] hover:border-[#315EFB] dark:hover:border-[#6D8FFF] transition-colors cursor-pointer"
+          <a
+            href={`#/projects/${nextProject.slug}`}
+            onClick={(event) => {
+              if (!isModifiedClick(event)) {
+                event.preventDefault();
+                onOpenProject(nextProject.slug);
+              }
+            }}
+            className="block sm:text-right p-5 rounded-lg border border-[#E6E7E9] dark:border-[#2C3039] bg-white dark:bg-[#1E2127] hover:border-[#315EFB] dark:hover:border-[#6D8FFF] transition-colors cursor-pointer"
           >
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#5C6068] dark:text-[#A1A6B0] mb-1.5 sm:justify-end">
               Next Project
@@ -345,7 +367,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
             <p className="font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
               {nextProject.title}
             </p>
-          </button>
+          </a>
         </nav>
       </div>
     </article>
