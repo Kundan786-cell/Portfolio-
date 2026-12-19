@@ -64,6 +64,14 @@ export function useHashRoute() {
         const el = document.getElementById(sectionId);
         if (el) {
           el.scrollIntoView({ behavior, block: 'start' });
+          const heading = el.querySelector<HTMLElement>('h1, h2');
+          if (heading) {
+            if (!heading.hasAttribute('tabindex')) {
+              heading.setAttribute('tabindex', '-1');
+            }
+            heading.classList.add('outline-none');
+            heading.focus({ preventScroll: true });
+          }
         }
       }, 40);
       return;

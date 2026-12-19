@@ -17,7 +17,8 @@ A personal developer portfolio for **Kundan Kumar**, an aspiring developer from 
 ```text
 ├── public/
 │   ├── favicon.svg              # Minimal KK monogram favicon
-│   ├── og-image.svg             # Minimal typographic social preview card (1200×630)
+│   ├── og-image.png             # 1200×630 PNG social preview card (OG / Twitter)
+│   ├── og-image.svg             # Source vector preview card
 │   ├── robots.txt               # Robots directive with sitemap placeholder
 │   └── sitemap.xml              # XML sitemap with domain placeholder
 ├── src/
@@ -80,7 +81,7 @@ A personal developer portfolio for **Kundan Kumar**, an aspiring developer from 
 
 ## Deployment Instructions
 
-1. Replace the `https://YOUR-DOMAIN.example/` placeholder in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your real production domain. (Optionally export `public/og-image.svg` to a 1200×630 PNG/JPG for maximum compatibility with older social crawlers.)
+1. Replace the `https://YOUR-DOMAIN.example/` placeholder in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your real production domain.
 2. Run `npm run lint && NODE_ENV=production npm run build`.
 3. Deploy the static contents of `dist/` to any static hosting provider (such as Vercel, Netlify, Cloudflare Pages, or GitHub Pages). Because case studies use hash-based routing (`#/projects/:slug`), no special server rewrite rules are required.
 

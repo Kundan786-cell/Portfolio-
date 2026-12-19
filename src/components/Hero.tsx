@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PROFILE, PROJECTS } from '../data/portfolio';
 
 interface HeroProps {
   onNavigate: (sectionId: string) => void;
@@ -67,22 +67,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               aria-label="Developer profile summary"
               className="w-full border border-[#E6E7E9] dark:border-[#2C3039] bg-white dark:bg-[#1E2127] rounded-lg p-6 sm:p-8 flex flex-col justify-between gap-8"
             >
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs tabular-nums text-[#5C6068] dark:text-[#A1A6B0] mb-1">
-                    Profile Overview
-                  </p>
-                  <p className="font-display text-xl font-bold tracking-tight text-[#17191D] dark:text-[#F3F4F6]">
-                    {PROFILE.name}
-                  </p>
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="w-12 h-12 rounded-md border border-[#E6E7E9] dark:border-[#2C3039] bg-[#F7F7F4] dark:bg-[#17191D] flex items-center justify-center font-display text-sm font-bold tracking-tight text-[#315EFB] dark:text-[#6D8FFF] shrink-0"
-                >
-                  KK
-                </div>
+              <div>
+                <p className="font-mono text-xs tabular-nums text-[#5C6068] dark:text-[#A1A6B0] mb-1">
+                  Profile Overview
+                </p>
+                <p className="font-display text-xl font-bold tracking-tight text-[#17191D] dark:text-[#F3F4F6]">
+                  {PROFILE.name}
+                </p>
               </div>
 
               <dl className="divide-y divide-[#E6E7E9] dark:divide-[#2C3039] text-sm">
@@ -131,7 +122,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               Selected Work
             </p>
             <p className="font-display text-lg font-semibold text-[#17191D] dark:text-[#F3F4F6] tabular-nums">
-              03 Active Projects
+              {String(PROJECTS.length).padStart(2, '0')} Active Projects
             </p>
           </div>
           <div>

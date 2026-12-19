@@ -156,108 +156,224 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 
 export const PROJECTS: ProjectCaseStudy[] = [
   {
-    slug: 'smartstudy-ai',
+    slug: 'smartstudy-ai-android',
     index: '01',
-    title: 'SmartStudy AI',
-    category: 'Education Technology',
+    title: 'SmartStudy AI — Android App',
+    category: 'Education Technology · Android',
     status: 'In Development',
     shortDescription:
-      'An Android education application designed to help students organize and manage their studies.',
+      'A native Android education application intended to help students organize and manage their academic work.',
     overview:
-      'SmartStudy AI is an Android education application being built to give students a structured, practical space for organizing and managing their academic studies.',
+      'SmartStudy AI — Android App is a dedicated mobile implementation focused on bringing academic organization and study management to Android devices. It is developed and tracked separately from the SmartStudy AI Website.',
     problemStatement:
-      'Students regularly juggle multiple subjects, schedules, and study materials across disconnected notebooks and apps, making consistent study organization difficult.',
+      'Students regularly balance multiple subjects, coursework notes, schedules, and revision tasks across separate notebooks and disconnected apps. Without a single structured mobile space to organize study work, keeping track of priorities becomes unnecessarily stressful.',
     goals: [
-      'Provide a clear, student-focused Android experience for organizing studies.',
-      'Build a clean interface using modern declarative Android UI practices.',
-      'Support reliable on-device storage so study information remains accessible locally.',
+      'Provide a clear, distraction-free Android experience tailored for organizing academic work.',
+      'Practice building structured, modern Android interfaces using Jetpack Compose.',
+      'Support reliable local on-device storage with Room so study records remain accessible offline.',
     ],
     implementedFeatures: [],
     plannedFeatures: [
-      'Student study organization workflows designed for Android.',
-      'Clean study-management interface built with Kotlin and Jetpack Compose.',
-      'On-device data persistence structured with Room.',
+      'Structured study and subject organization flows tailored to Android users.',
+      'Accessible mobile interface built with Kotlin and Jetpack Compose.',
+      'Local data persistence backed by Room for dependable on-device access.',
     ],
     implementationNote:
-      'SmartStudy AI is actively in development using Kotlin, Jetpack Compose, and Room. No individual feature is claimed as completed or publicly verified until source code or builds are published.',
+      'This entry covers only the Android implementation of SmartStudy AI. Completed features are not claimed as publicly verified until source code or builds are published.',
     technologies: ['Kotlin', 'Jetpack Compose', 'Room'],
+    technologiesLabel: 'Technologies Used',
+    technologiesNote:
+      'Verified technology context for the SmartStudy AI Android application only.',
     contribution:
-      'Independently conceiving, designing, and developing SmartStudy AI as a personal learning and practical software project.',
-    screenshotNote:
-      'Authentic device screenshots will be published here once milestone builds are ready. No mock or fabricated screenshots are shown.',
+      'Independently shaping the Android project concept, defining student-focused goals, and practicing native Android development using Kotlin, Jetpack Compose, and Room.',
+    challengesAndLearning: [
+      'Translating broad student study needs into a focused, realistic mobile scope that stays practical to build incrementally.',
+      'Learning how declarative UI state in Jetpack Compose interacts cleanly with local persistence concepts in Room.',
+      'Balancing ambitious education-technology ideas against honest, step-by-step development progress.',
+    ],
+    futureDirection: [
+      'Document verified Android milestones as builds stabilize.',
+      'Share the public GitHub repository once code is ready for review.',
+      'Evaluate thoughtful study-assistance capabilities after core offline organization works reliably.',
+    ],
+    statusDescription:
+      'Actively in development as a separate Android application using Kotlin, Jetpack Compose, and Room. Actual Android builds and visual captures will be shared once verified milestones are ready.',
     repositoryNote:
-      'An individual repository link will be added once the source repository is published. You can view the owner profile on GitHub in the meantime.',
+      'An individual repository link for the Android app will be added once published. You can view the owner profile on GitHub in the meantime.',
+  },
+  {
+    slug: 'smartstudy-ai-website',
+    index: '02',
+    title: 'SmartStudy AI — Website',
+    category: 'Education Technology · Web',
+    status: 'In Development',
+    shortDescription:
+      'A separate web implementation for SmartStudy AI intended to bring student study support to web browsers.',
+    overview:
+      'SmartStudy AI — Website is a separate web-based implementation developed independently from the SmartStudy AI Android App. It maintains its own scope, roadmap, and development status rather than sharing the Android stack or claiming feature parity.',
+    problemStatement:
+      'Students often work across desktops, laptops, and shared devices where a browser-accessible study experience may be more convenient than a mobile-only application.',
+    goals: [
+      'Explore a dedicated, clean web presence and workflow for SmartStudy AI independent of the Android app.',
+      'Keep the website scope practical, accessible, and honest about what is built versus planned.',
+    ],
+    implementedFeatures: [],
+    plannedFeatures: [
+      'Browser-accessible study support workflows scoped specifically for web use (detailed features still being defined).',
+    ],
+    implementationNote:
+      'This entry covers only the SmartStudy AI website. It is intentionally separated from the Android app, with no assumed feature parity or shared technology stack claimed here.',
+    technologies: [],
+    technologiesLabel: 'Technologies Used',
+    technologiesNote:
+      'A confirmed web technology stack has not yet been published for this separate implementation.',
+    contribution:
+      'Defining the separate web direction for SmartStudy AI and planning how a browser experience should stay focused on student clarity.',
+    challengesAndLearning: [
+      'Keeping the web implementation clearly decoupled from Android-specific assumptions and roadmaps.',
+      'Avoiding over-scoping early web functionality before validating what students genuinely need in a browser.',
+    ],
+    futureDirection: [
+      'Confirm and document the web stack and initial feature scope once development milestones are validated.',
+      'Publish genuine web builds and a dedicated repository link when available.',
+    ],
+    statusDescription:
+      'In development as a separate web implementation distinct from the SmartStudy AI Android App. Verified details, technical stack, and visual previews will be added as work progresses.',
+    repositoryNote:
+      'A dedicated repository link for the website will be added once published on GitHub.',
+  },
+  {
+    slug: 'mystudy-360',
+    index: '03',
+    title: 'MyStudy 360',
+    category: 'Education Technology · Independent Project',
+    status: 'In Development',
+    shortDescription:
+      'An independent student-focused education project being developed separately from SmartStudy AI.',
+    overview:
+      'MyStudy 360 is an entirely separate project with its own identity, purpose, and roadmap. It is not merged with SmartStudy AI (Android or Website) and does not share claimed features, code, or technology stacks with either project.',
+    problemStatement:
+      'Students continue to face fragmented study tools and varied academic workflows. MyStudy 360 is being explored as an independent concept focused on supporting student needs directly.',
+    goals: [
+      'Keep MyStudy 360 scoped clearly as its own independent education project.',
+      'Define a realistic, verifiable feature roadmap grounded in practical student workflows.',
+    ],
+    implementedFeatures: [],
+    plannedFeatures: [
+      'Independent student-focused capabilities (specific feature list and roadmap are still being defined during development).',
+    ],
+    implementationNote:
+      'MyStudy 360 is in development as a standalone project. No completed features, technology stack, completion dates, or user statistics are claimed until publicly verified.',
+    technologies: [],
+    technologiesLabel: 'Technologies Used',
+    technologiesNote:
+      'The technology stack for MyStudy 360 has not yet been confirmed or published.',
+    contribution:
+      'Initiating and managing MyStudy 360 as an independent project concept separate from other portfolio entries.',
+    challengesAndLearning: [
+      'Establishing clear boundaries between MyStudy 360 and unrelated education projects so each maintains an honest identity.',
+      'Focusing on early concept clarity before committing to unverified tooling or feature claims.',
+    ],
+    futureDirection: [
+      'Publish confirmed goals, verified feature scope, and technology choices once early development reaches a concrete milestone.',
+      'Add a dedicated repository link and authentic project captures when available.',
+    ],
+    statusDescription:
+      'In development as an independent project separate from SmartStudy AI. Core scope and implementation details are still taking shape, with verified updates to be added later.',
+    repositoryNote:
+      'No public repository link has been published for MyStudy 360 yet. Updates will be linked via GitHub once available.',
   },
   {
     slug: 'noticelens-ai',
-    index: '02',
+    index: '04',
     title: 'NoticeLens AI',
-    category: 'Artificial Intelligence / Document Intelligence',
+    category: 'AI · Document Intelligence',
     status: 'Prototype / In Development',
     shortDescription:
-      'An AI-based project designed to help students and parents understand school notices and identify important actions, deadlines and requirements.',
+      'An AI-assisted notice understanding concept designed to help students and parents understand school notices and identify important actions.',
     overview:
-      'NoticeLens AI is an AI-based prototype and development project focused on helping students and parents read through school notices more clearly and spot essential actions, deadlines, and requirements.',
+      'NoticeLens AI is an AI-assisted document intelligence concept exploring how school notices can be made easier to read and act on—helping both students and parents quickly recognize key information without missing important instructions.',
     problemStatement:
-      'School notices often contain dense paragraphs of administrative language where key dates, submission requirements, or action items can easily be overlooked by busy students and parents.',
+      'School notices are frequently distributed as dense documents, PDFs, or photographed pages written in formal administrative language. Students and parents—especially busy families or readers navigating unfamiliar languages—can easily overlook critical deadlines, required documents, or action steps.',
     goals: [
-      'Explore document processing workflows suited for typical school notices.',
-      'Investigate OCR concepts to extract readable text from notice documents.',
-      'Study AI-assisted information extraction to surface deadlines, actions, and requirements.',
+      'Make school notices clearer and faster to interpret for both students and parents.',
+      'Explore reliable document understanding and text extraction concepts before committing to final implementation claims.',
+      'Keep accessibility and multilingual comprehension central to the project direction.',
     ],
     implementedFeatures: [],
     plannedFeatures: [
-      'Document processing flow for reading typical school notices.',
-      'OCR-based text extraction from notice documents.',
-      'AI-assisted extraction highlighting important actions, deadlines, and requirements.',
+      'Document understanding workflows structured around real-world school notice formats.',
+      'OCR and text extraction from notice documents or images.',
+      'Identification of important actions that students or parents need to take.',
+      'Extraction of key deadlines and required-document checklists.',
+    ],
+    experimentalFeatures: [
+      'Multilingual accessibility concepts to help families read and understand notices in preferred languages.',
+      'AI-assisted summarization experiments evaluated carefully against accuracy and clarity.',
     ],
     implementationNote:
-      'This project is in the prototype and development stage. No production functionality is claimed as complete until verified prototype builds are published.',
-    technologies: [
-      'Document Processing',
-      'OCR',
-      'AI-assisted Information Extraction',
-    ],
+      'NoticeLens AI is in the prototype and development stage. None of the planned or experimental capabilities are claimed as completed or production-ready until working prototypes are publicly verified.',
+    technologies: [],
+    technologiesLabel: 'Technologies Used',
     technologiesNote:
-      'These represent the confirmed technical concepts explored in this project rather than a finalized production stack.',
+      'A finalized production technology stack has not yet been confirmed or published. Current focus is on core concepts: document understanding, OCR and text extraction, and AI-assisted information extraction.',
     contribution:
-      'Leading concept exploration, problem framing, and early prototype development focused on making educational communication clearer.',
-    screenshotNote:
-      'Real prototype captures will be added when the interface and document workflow reach a demonstrable milestone.',
+      'Originating the problem framing, outlining the student-and-parent notice comprehension workflow, and studying how document intelligence concepts apply to everyday school communication.',
+    challengesAndLearning: [
+      'Understanding the gap between raw OCR text extraction and accurate, context-aware identification of real deadlines and obligations.',
+      'Recognizing that automated notice interpretation requires careful verification so families are not misled by missed or misread details.',
+      'Planning multilingual accessibility thoughtfully rather than treating translation as an afterthought.',
+    ],
+    futureDirection: [
+      'Confirm and document the prototype stack once early technical experiments are complete.',
+      'Build and share a demonstrable workflow tested on representative sample notices (without exposing private school records).',
+      'Publish verified progress notes honestly as each capability moves beyond experimentation.',
+    ],
+    statusDescription:
+      'Currently in the prototype and early development stage. Exploration focuses on document understanding, OCR concepts, action and deadline identification, and multilingual accessibility without claiming completed production features.',
     repositoryNote:
       'A direct repository URL is not yet public. Updates and future releases will be shared via GitHub.',
   },
   {
     slug: 'school-project-maker',
-    index: '03',
+    index: '05',
     title: 'School Project Maker',
-    category: 'Education Technology',
+    category: 'Education · Student Productivity',
     status: 'In Development',
     shortDescription:
-      'A student-focused tool being developed to help students create school projects.',
+      'A student-focused project intended to help students create school projects.',
     overview:
-      'School Project Maker is a student-focused tool currently in development with the aim of helping students create school projects more effectively.',
+      'School Project Maker is an early-stage education and student productivity project focused on helping students plan and create school projects more smoothly.',
     problemStatement:
-      'Students often spend significant time figuring out how to structure and assemble school projects from scratch instead of focusing on understanding the subject matter.',
+      'Students often lose valuable study time trying to figure out how to organize, structure, and assemble school projects from scratch rather than spending their energy understanding the underlying topic.',
     goals: [
-      'Create a straightforward, student-friendly tool dedicated to school project creation.',
-      'Keep the experience practical and grounded in real student needs.',
+      'Support students with a practical, approachable workflow for creating school projects.',
+      'Keep the project direction firmly rooted in real student needs rather than unnecessary complexity.',
     ],
     implementedFeatures: [],
     plannedFeatures: [
-      'Student-focused guidance and creation workflows (detailed features still to be confirmed).',
+      'Student-focused project creation workflows (specific feature scope is still being defined during development).',
     ],
     implementationNote:
-      'School Project Maker is in development. Detailed features, implemented milestones, and technical stack have not yet been published.',
+      'School Project Maker is in development. No completed features, user metrics, technology stack, or public repository details are claimed here beyond the confirmed purpose of the project.',
     technologies: [],
+    technologiesLabel: 'Technologies Used',
     technologiesNote:
-      'The final technology stack has not yet been confirmed or published for this project.',
+      'The technology stack has not yet been confirmed or published for this project.',
     contribution:
-      'Initiating the project concept and guiding early development around practical student requirements.',
-    screenshotNote:
-      'Screenshots will be uploaded once genuine working screens are available.',
+      'Initiating the project concept and defining its core student-productivity purpose during early development.',
+    challengesAndLearning: [
+      'Narrowing a broad student productivity goal into clear, manageable milestones before locking down tooling choices.',
+      'Learning to document early-stage software honestly without overstating unbuilt capabilities.',
+    ],
+    futureDirection: [
+      'Finalize and publish the initial feature scope and chosen technology stack once early prototyping validates the workflow.',
+      'Share genuine progress updates and a repository link when working builds are ready.',
+    ],
+    statusDescription:
+      'In early development with a focus on practical student project creation. Specific features, technical stack, and verified build captures will be documented once confirmed.',
     repositoryNote:
-      'Repository link will be added here if and when the project source is made public on GitHub.',
+      'A repository link will be added here if and when the project source is made public on GitHub.',
   },
 ];
 
@@ -278,27 +394,34 @@ export const JOURNEY_STEPS: JourneyStep[] = [
   },
   {
     index: '03',
-    title: 'Building SmartStudy AI',
-    focus: 'Android Development',
+    title: 'Building SmartStudy AI (Android & Website)',
+    focus: 'Education Technology',
     summary:
-      'Putting Kotlin, Jetpack Compose, and Room into practice by building an Android app to help students organize and manage their studies.',
+      'Developing SmartStudy AI as separate Android (Kotlin, Jetpack Compose, Room) and web implementations to help students manage academic work.',
   },
   {
     index: '04',
+    title: 'Developing MyStudy 360',
+    focus: 'Independent Project',
+    summary:
+      'Working independently on MyStudy 360 as a distinct education project with its own scope and development path.',
+  },
+  {
+    index: '05',
     title: 'Working on NoticeLens AI',
     focus: 'Document Intelligence',
     summary:
       'Exploring OCR, document processing, and AI-assisted information extraction to help students and parents read school notices clearly.',
   },
   {
-    index: '05',
+    index: '06',
     title: 'Developing School Project Maker',
-    focus: 'Education Tools',
+    focus: 'Student Productivity',
     summary:
-      'Shaping a student-focused tool aimed at helping learners create school projects.',
+      'Shaping a student-focused project aimed at helping learners create school projects.',
   },
   {
-    index: '06',
+    index: '07',
     title: 'Future Interest in Cybersecurity',
     focus: 'Long-Term Direction',
     summary:

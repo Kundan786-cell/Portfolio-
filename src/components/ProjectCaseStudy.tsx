@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ImageOff } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { PROFILE, PROJECTS } from '../data/portfolio';
 import { ProjectCaseStudy as ProjectCaseStudyType } from '../types/portfolio';
 
@@ -92,16 +92,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
         <div className="divide-y divide-[#E6E7E9] dark:divide-[#2C3039]">
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Project Overview
-            </h2>
-            <p className="md:col-span-8 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-[1.72] max-w-[65ch]">
-              {project.overview}
-            </p>
-          </section>
-
-          <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
-            <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Problem Statement
+              01 · Problem Statement
             </h2>
             <p className="md:col-span-8 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-[1.72] max-w-[65ch]">
               {project.problemStatement}
@@ -110,7 +101,16 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
 
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Goals
+              02 · Project Overview
+            </h2>
+            <p className="md:col-span-8 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-[1.72] max-w-[65ch]">
+              {project.overview}
+            </p>
+          </section>
+
+          <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+            <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
+              03 · Purpose and Goals
             </h2>
             <ul className="md:col-span-8 space-y-3 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
               {project.goals.map((goal, idx) => (
@@ -126,56 +126,73 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
 
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Implementation Status
+              04 · Verified Implemented Features
             </h2>
-            <div className="md:col-span-8 space-y-6">
-              <div>
-                <p className="font-mono text-xs text-[#5C6068] dark:text-[#A1A6B0] mb-2">
-                  Implemented (Verified)
-                </p>
-                {project.implementedFeatures.length > 0 ? (
-                  <ul className="space-y-2.5 text-base text-[#17191D] dark:text-[#E5E7EB] leading-relaxed">
-                    {project.implementedFeatures.map((feature, idx) => (
-                      <li key={feature} className="flex gap-3">
-                        <span className="font-mono text-xs tabular-nums text-[#315EFB] dark:text-[#6D8FFF] mt-1.5 shrink-0">
-                          {String(idx + 1).padStart(2, '0')}
-                        </span>
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
-                    No completed features are marked as publicly verified yet while development is underway.
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <p className="font-mono text-xs text-[#5C6068] dark:text-[#A1A6B0] mb-2">
-                  Planned / In Development
-                </p>
-                <ul className="space-y-2.5 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
-                  {project.plannedFeatures.map((feature, idx) => (
+            <div className="md:col-span-8">
+              {project.implementedFeatures.length > 0 ? (
+                <ul className="space-y-3 text-base text-[#17191D] dark:text-[#E5E7EB] leading-relaxed">
+                  {project.implementedFeatures.map((feature, idx) => (
                     <li key={feature} className="flex gap-3">
-                      <span className="font-mono text-xs tabular-nums text-[#5C6068] dark:text-[#A1A6B0] mt-1.5 shrink-0">
+                      <span className="font-mono text-xs tabular-nums text-[#315EFB] dark:text-[#6D8FFF] mt-1.5 shrink-0">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
                       <span>{feature}</span>
                     </li>
                   ))}
                 </ul>
-              </div>
-
-              <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed border-t border-[#E6E7E9] dark:border-[#2C3039] pt-4">
-                {project.implementationNote}
-              </p>
+              ) : (
+                <div className="border border-dashed border-[#D4D6DA] dark:border-[#3A3F4B] bg-[#EFEFEB]/60 dark:bg-[#1E2127] rounded-lg p-5 sm:p-6">
+                  <p className="text-sm font-semibold text-[#17191D] dark:text-[#F3F4F6] mb-1">
+                    No publicly verified features yet
+                  </p>
+                  <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed max-w-[58ch]">
+                    Completed features will be listed here only once verified against public source code or working builds.
+                  </p>
+                </div>
+              )}
             </div>
           </section>
 
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Technology Used
+              05 · Planned Features
+            </h2>
+            <div className="md:col-span-8 space-y-6">
+              <ul className="space-y-3 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
+                {project.plannedFeatures.map((feature, idx) => (
+                  <li key={feature} className="flex gap-3">
+                    <span className="font-mono text-xs tabular-nums text-[#5C6068] dark:text-[#A1A6B0] mt-1.5 shrink-0">
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {project.experimentalFeatures &&
+                project.experimentalFeatures.length > 0 && (
+                  <div className="pt-5 border-t border-[#E6E7E9] dark:border-[#2C3039]">
+                    <p className="font-mono text-xs text-[#315EFB] dark:text-[#6D8FFF] mb-3">
+                      Experimental / Exploratory Capabilities
+                    </p>
+                    <ul className="space-y-2.5 text-sm sm:text-base text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
+                      {project.experimentalFeatures.map((item, idx) => (
+                        <li key={item} className="flex gap-3">
+                          <span className="font-mono text-xs tabular-nums text-[#5C6068] dark:text-[#A1A6B0] mt-1 shrink-0">
+                            E{idx + 1}
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+            </div>
+          </section>
+
+          <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+            <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
+              06 · {project.technologiesLabel ?? 'Technologies Used'}
             </h2>
             <div className="md:col-span-8 space-y-3">
               {project.technologies.length > 0 ? (
@@ -195,9 +212,14 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
                   ))}
                 </p>
               ) : (
-                <p className="text-base text-[#5C6068] dark:text-[#A1A6B0]">
-                  To be confirmed and published.
-                </p>
+                <div className="border border-dashed border-[#D4D6DA] dark:border-[#3A3F4B] bg-[#EFEFEB]/60 dark:bg-[#1E2127] rounded-lg p-5 sm:p-6">
+                  <p className="text-sm font-semibold text-[#17191D] dark:text-[#F3F4F6] mb-1">
+                    Technology stack not yet published
+                  </p>
+                  <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed max-w-[58ch]">
+                    No unverified languages, frameworks, or services are listed for this project.
+                  </p>
+                </div>
               )}
               {project.technologiesNote && (
                 <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
@@ -209,7 +231,31 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
 
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Contribution
+              07 · Development Status
+            </h2>
+            <div className="md:col-span-8">
+              <div className="border border-[#E6E7E9] dark:border-[#2C3039] bg-white dark:bg-[#1E2127] rounded-lg p-6 sm:p-7 space-y-3">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#E6E7E9] dark:border-[#2C3039]">
+                  <p className="font-mono text-xs text-[#5C6068] dark:text-[#A1A6B0]">
+                    Current Stage
+                  </p>
+                  <p className="font-display text-sm font-bold text-[#315EFB] dark:text-[#6D8FFF]">
+                    {project.status}
+                  </p>
+                </div>
+                <p className="text-sm sm:text-base text-[#17191D] dark:text-[#E5E7EB] leading-relaxed">
+                  {project.statusDescription}
+                </p>
+                <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
+                  {project.implementationNote}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+            <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
+              08 · My Contribution and Learning
             </h2>
             <p className="md:col-span-8 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-[1.72] max-w-[65ch]">
               {project.contribution}
@@ -218,22 +264,34 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
 
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
             <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
-              Screenshots
+              09 · Challenges
             </h2>
-            <div className="md:col-span-8">
-              <div className="border border-dashed border-[#D4D6DA] dark:border-[#3A3F4B] bg-[#EFEFEB]/60 dark:bg-[#1E2127] rounded-lg p-8 sm:p-10 flex flex-col items-start gap-3">
-                <ImageOff
-                  className="w-5 h-5 text-[#5C6068] dark:text-[#A1A6B0]"
-                  aria-hidden="true"
-                />
-                <p className="text-sm font-semibold text-[#17191D] dark:text-[#F3F4F6]">
-                  Verified screenshots pending
-                </p>
-                <p className="text-sm text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed max-w-[54ch]">
-                  {project.screenshotNote}
-                </p>
-              </div>
-            </div>
+            <ul className="md:col-span-8 space-y-3 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
+              {project.challengesAndLearning.map((item, idx) => (
+                <li key={item} className="flex gap-3">
+                  <span className="font-mono text-xs tabular-nums text-[#315EFB] dark:text-[#6D8FFF] mt-1.5 shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">
+            <h2 className="md:col-span-4 font-display text-lg font-bold text-[#17191D] dark:text-[#F3F4F6]">
+              10 · Future Direction
+            </h2>
+            <ul className="md:col-span-8 space-y-3 text-base text-[#5C6068] dark:text-[#A1A6B0] leading-relaxed">
+              {project.futureDirection.map((item, idx) => (
+                <li key={item} className="flex gap-3">
+                  <span className="font-mono text-xs tabular-nums text-[#5C6068] dark:text-[#A1A6B0] mt-1.5 shrink-0">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </section>
 
           <section className="py-10 grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10">

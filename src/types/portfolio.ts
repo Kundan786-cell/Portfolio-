@@ -31,11 +31,15 @@ export interface ProjectCaseStudy {
   goals: string[];
   implementedFeatures: string[];
   plannedFeatures: string[];
+  experimentalFeatures?: string[];
   implementationNote: string;
   technologies: string[];
+  technologiesLabel?: string;
   technologiesNote?: string;
   contribution: string;
-  screenshotNote: string;
+  challengesAndLearning: string[];
+  futureDirection: string[];
+  statusDescription: string;
   repositoryUrl?: string;
   repositoryNote: string;
 }
