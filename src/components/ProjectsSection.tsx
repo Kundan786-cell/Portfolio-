@@ -9,6 +9,13 @@ interface ProjectsSectionProps {
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
   onOpenProject,
 }) => {
+  const isModifiedClick = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey;
+
   return (
     <section
       id="projects"
@@ -56,8 +63,10 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       <a
                         href={`#/projects/${project.slug}`}
                         onClick={(e) => {
-                          e.preventDefault();
-                          onOpenProject(project.slug);
+                          if (!isModifiedClick(e)) {
+                            e.preventDefault();
+                            onOpenProject(project.slug);
+                          }
                         }}
                         className="hover:text-[#315EFB] dark:hover:text-[#6D8FFF] transition-colors"
                       >
@@ -94,9 +103,14 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                       )}
                     </p>
 
-                    <button
-                      type="button"
-                      onClick={() => onOpenProject(project.slug)}
+                    <a
+                      href={`#/projects/${project.slug}`}
+                      onClick={(e) => {
+                        if (!isModifiedClick(e)) {
+                          e.preventDefault();
+                          onOpenProject(project.slug);
+                        }
+                      }}
                       className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#315EFB] dark:text-[#6D8FFF] hover:underline whitespace-nowrap shrink-0 cursor-pointer self-start sm:self-auto"
                     >
                       Read Case Study
@@ -104,7 +118,7 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({
                         className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
-                    </button>
+                    </a>
                   </div>
                 </div>
               </div>

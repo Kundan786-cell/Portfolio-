@@ -19,8 +19,8 @@ A personal developer portfolio for **Kundan Kumar**, an aspiring developer from 
 │   ├── favicon.svg              # Minimal KK monogram favicon
 │   ├── og-image.png             # 1200×630 PNG social preview card (OG / Twitter)
 │   ├── og-image.svg             # Source vector preview card
-│   ├── robots.txt               # Robots directive with sitemap placeholder
-│   └── sitemap.xml              # XML sitemap with domain placeholder
+│   ├── robots.txt               # Robots directive with live sitemap URL
+│   └── sitemap.xml              # XML sitemap for https://kundan-kumar-portfolio.ai.studio/
 ├── src/
 │   ├── components/
 │   │   ├── AboutAndEducation.tsx
@@ -81,7 +81,7 @@ A personal developer portfolio for **Kundan Kumar**, an aspiring developer from 
 
 ## Deployment Instructions
 
-1. Replace the `https://YOUR-DOMAIN.example/` placeholder in `index.html`, `public/robots.txt`, and `public/sitemap.xml` with your real production domain.
+1. Production URL metadata (`https://kundan-kumar-portfolio.ai.studio/`) is already configured in `index.html`, `public/robots.txt`, and `public/sitemap.xml`. Update those three files only if migrating to a different domain.
 2. Run `npm run lint && NODE_ENV=production npm run build`.
 3. Deploy the static contents of `dist/` to any static hosting provider (such as Vercel, Netlify, Cloudflare Pages, or GitHub Pages). Because case studies use hash-based routing (`#/projects/:slug`), no special server rewrite rules are required.
 
@@ -89,13 +89,13 @@ A personal developer portfolio for **Kundan Kumar**, an aspiring developer from 
 
 All portfolio copy, skills, project case studies, social links, and certifications are managed in `src/data/portfolio.ts`:
 
-- **Verified Screenshots:** Replace the empty state in `ProjectCaseStudy.tsx` when real project screenshots are ready.
+- **Development Status & Screenshots:** Each case study currently presents an honest `07 · Development Status` section instead of empty screenshot placeholders. Authentic project screenshots can be added once verified builds are ready.
 - **Public Repository URLs:** Add `repositoryUrl` to individual entries in `PROJECTS` when repositories become public.
 - **Certifications:** Add verified objects to the `CERTIFICATIONS` array to automatically switch out of the empty state.
 
 ## Known Limitations
 
-- **No Live Domain Yet:** Canonical URL, social preview image URL, `robots.txt`, and `sitemap.xml` contain clearly marked placeholders (`YOUR-DOMAIN.example`).
+- **Published URL Metadata:** Canonical URL, Open Graph/Twitter card URLs, JSON-LD `url` fields, `robots.txt`, and `sitemap.xml` are configured for `https://kundan-kumar-portfolio.ai.studio/`.
 - **Pending Project Assets:** Real screenshots, verified completed-feature lists, and individual repository URLs are not yet available for SmartStudy AI, NoticeLens AI, or School Project Maker.
 - **No Backend Contact Form:** Contact uses a direct `mailto:` link and a one-click copy-email button rather than a simulated form.
 - **No Automated Test Runner Configured:** `package.json` does not include a unit/E2E test runner script (`vitest` / `playwright`). Strict TypeScript checking (`tsc --noEmit`) and production build (`NODE_ENV=production npm run build`) are verified.

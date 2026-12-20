@@ -32,10 +32,20 @@ export const Header: React.FC<HeaderProps> = ({
     return () => document.removeEventListener('keydown', handleEscape);
   }, [mobileMenuOpen]);
 
+  const isModifiedClick = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey;
+
   const handleLinkClick = (
     event: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string
   ) => {
+    if (isModifiedClick(event)) {
+      return;
+    }
     event.preventDefault();
     setMobileMenuOpen(false);
     onNavigate(sectionId);

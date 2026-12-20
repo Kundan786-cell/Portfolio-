@@ -11,6 +11,13 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const currentYear = new Date().getFullYear();
 
+  const isModifiedClick = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey;
+
   const handleBackToTop = () => {
     window.scrollTo({ top: 0, behavior: getScrollBehavior() });
     const brandLink = document.getElementById('brand-home-link');
@@ -41,8 +48,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 key={item.id}
                 href={item.href}
                 onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(item.id);
+                  if (!isModifiedClick(e)) {
+                    e.preventDefault();
+                    onNavigate(item.id);
+                  }
                 }}
                 className="hover:text-[#17191D] dark:hover:text-[#F3F4F6] transition-colors whitespace-nowrap"
               >

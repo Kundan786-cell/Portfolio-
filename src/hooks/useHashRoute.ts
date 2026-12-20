@@ -40,7 +40,6 @@ function focusSectionHeading(sectionId: string) {
   if (!heading.hasAttribute('tabindex')) {
     heading.setAttribute('tabindex', '-1');
   }
-  heading.classList.add('outline-none');
   heading.focus({ preventScroll: true });
 }
 

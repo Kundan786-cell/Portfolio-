@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { PROFILE, SOCIAL_LINKS } from '../data/portfolio';
 import { SocialIcon } from './SocialIcon';
@@ -7,18 +7,39 @@ type CopyStatus = 'idle' | 'copied' | 'error';
 
 export const SocialAndContact: React.FC = () => {
   const [copyStatus, setCopyStatus] = useState<CopyStatus>('idle');
+  const copyTimeoutRef = useRef<number | null>(null);
+
+  const clearCopyTimeout = () => {
+    if (copyTimeoutRef.current !== null) {
+      window.clearTimeout(copyTimeoutRef.current);
+      copyTimeoutRef.current = null;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      clearCopyTimeout();
+    };
+  }, []);
 
   const handleCopyEmail = async () => {
+    clearCopyTimeout();
     try {
       if (!navigator.clipboard || !window.isSecureContext) {
         throw new Error('Clipboard API unavailable');
       }
       await navigator.clipboard.writeText(PROFILE.email);
       setCopyStatus('copied');
-      window.setTimeout(() => setCopyStatus('idle'), 2600);
+      copyTimeoutRef.current = window.setTimeout(() => {
+        copyTimeoutRef.current = null;
+        setCopyStatus('idle');
+      }, 2600);
     } catch {
       setCopyStatus('error');
-      window.setTimeout(() => setCopyStatus('idle'), 4500);
+      copyTimeoutRef.current = window.setTimeout(() => {
+        copyTimeoutRef.current = null;
+        setCopyStatus('idle');
+      }, 4500);
     }
   };
 
