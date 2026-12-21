@@ -16,6 +16,7 @@ A personal developer portfolio for **Kundan Kumar**, an aspiring developer from 
 
 ```text
 ├── public/
+│   ├── favicon.ico              # Multi-size 16/32/48 KK monogram ICO fallback
 │   ├── favicon.svg              # Minimal KK monogram favicon
 │   ├── og-image.png             # 1200×630 PNG social preview card (OG / Twitter)
 │   ├── og-image.svg             # Source vector preview card

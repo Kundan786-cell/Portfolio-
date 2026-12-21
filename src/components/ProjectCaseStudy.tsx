@@ -64,7 +64,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({
             id="case-study-title"
             ref={titleRef}
             tabIndex={-1}
-            className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#17191D] dark:text-[#F3F4F6] leading-[1.08] mb-5 outline-none"
+            className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.03em] text-[#17191D] dark:text-[#F3F4F6] leading-[1.08] mb-5"
           >
             {project.title}
           </h1>

@@ -129,7 +129,7 @@ function PortfolioContent() {
                 id="not-found-heading"
                 ref={notFoundHeadingRef}
                 tabIndex={-1}
-                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#17191D] dark:text-[#F3F4F6] mb-4 outline-none"
+                className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#17191D] dark:text-[#F3F4F6] mb-4"
               >
                 Project case study not found
               </h1>

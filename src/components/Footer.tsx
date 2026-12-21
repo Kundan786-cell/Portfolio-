@@ -83,7 +83,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${link.name} (opens in a new tab)`}
-                className="inline-flex items-center justify-center w-9 h-9 rounded-md text-[#5C6068] dark:text-[#A1A6B0] hover:text-[#17191D] dark:hover:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1E2127] transition-colors"
+                className="inline-flex items-center justify-center w-11 h-11 rounded-md text-[#5C6068] dark:text-[#A1A6B0] hover:text-[#17191D] dark:hover:text-[#F3F4F6] hover:bg-white dark:hover:bg-[#1E2127] transition-colors"
               >
                 <SocialIcon platform={link.id} className="w-4 h-4" />
               </a>

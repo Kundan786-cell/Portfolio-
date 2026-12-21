@@ -7,6 +7,13 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
+  const isModifiedClick = (event: React.MouseEvent<HTMLAnchorElement>) =>
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey;
+
   return (
     <section
       id="home"
@@ -39,8 +46,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               <a
                 href="#projects"
                 onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('projects');
+                  if (!isModifiedClick(e)) {
+                    e.preventDefault();
+                    onNavigate('projects');
+                  }
                 }}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-md bg-[#315EFB] hover:bg-[#244CE0] text-white text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
               >
@@ -51,8 +60,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               <a
                 href="#about"
                 onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('about');
+                  if (!isModifiedClick(e)) {
+                    e.preventDefault();
+                    onNavigate('about');
+                  }
                 }}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-md border border-[#D4D6DA] dark:border-[#3A3F4B] bg-white dark:bg-[#1E2127] hover:border-[#17191D] dark:hover:border-[#F3F4F6] text-[#17191D] dark:text-[#F3F4F6] text-sm font-semibold whitespace-nowrap shrink-0 transition-colors"
               >
